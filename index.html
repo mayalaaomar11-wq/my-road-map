@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>road map for a programmer </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Cairo:wght@400;600;700&display=swap">
+<style>
+/* Layout: soft blush page, rounded sticker-like cards, step picker on top, step detail in two columns below */
+:root{
+  --bg:#FFF3F8; --surface:#FFFFFF; --surface2:#FFE6F0; --ink:#4A2545; --muted:#7A5475;
+  --rose:#EC5B9A; --btn:#D12E78; --btn-ink:#FFFFFF; --rose-text:#C0286C;
+  --lav:#EBE0FF; --lav-ink:#5F3FB8; --mint:#D8F5E7; --mint-ink:#1B7350; --butter:#FFF0BF; --butter-ink:#7A5A00;
+  --line:#F5CCDF; --shadow:rgba(236,91,154,.18);
+  --font-display:'Baloo Bhaijaan 2','Cairo',system-ui,sans-serif;
+  --font-body:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1D1123; --surface:#2A1A33; --surface2:#3A2445; --ink:#FCEAF4; --muted:#D6B6CD;
+  --rose:#FF7FB3; --btn:#E0518F; --btn-ink:#2A0F1E; --rose-text:#FF9BC3;
+  --lav:#3A2D5E; --lav-ink:#D0BCFF; --mint:#1F4034; --mint-ink:#93E5BE; --butter:#4A3F1C; --butter-ink:#FFE08A;
+  --line:#4D3059; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1D1123; --surface:#2A1A33; --surface2:#3A2445; --ink:#FCEAF4; --muted:#D6B6CD;
+  --rose:#FF7FB3; --btn:#E0518F; --btn-ink:#2A0F1E; --rose-text:#FF9BC3;
+  --lav:#3A2D5E; --lav-ink:#D0BCFF; --mint:#1F4034; --mint-ink:#93E5BE; --butter:#4A3F1C; --butter-ink:#FFE08A;
+  --line:#4D3059; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.8;font-size:16px}
+.app{direction:rtl;max-width:1080px;margin-inline:auto;padding-block:20px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);margin:0;line-height:1.35;text-wrap:balance}
+p{margin:0}
+a{color:var(--rose-text)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lav-ink);outline-offset:2px;border-radius:10px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 8px 0 var(--shadow)}
+.card h3{font-size:1.25rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 svg{width:20px;height:20px;color:var(--rose);flex:none}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-family:var(--font-display);font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:8px;color:var(--rose-text)}
+.brand svg{width:26px;height:26px;color:var(--rose)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:2px 14px;font-weight:600;font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+.chip b{color:var(--rose-text);font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--surface2),var(--lav));border:2px solid var(--line);
+  border-radius:32px;padding:28px 24px;margin-bottom:20px;box-shadow:0 8px 0 var(--shadow)}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800}
+.hero h1 span{color:var(--rose-text)}
+.hero p{max-width:52ch;margin-top:8px;color:var(--muted);font-weight:600}
+.deco{position:absolute;color:var(--rose);opacity:.55;pointer-events:none}
+.deco.d1{width:46px;height:46px;left:22px;top:18px;animation:float 5s ease-in-out infinite}
+.deco.d2{width:26px;height:26px;left:90px;bottom:26px;color:var(--lav-ink);animation:float 6s ease-in-out -2s infinite}
+.deco.d3{width:34px;height:34px;left:150px;top:30px;animation:float 7s ease-in-out -1s infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(8deg)}}
+.overall{margin-top:18px;max-width:560px}
+.overall .row{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem}
+.bar{height:16px;border-radius:999px;background:var(--surface);border:2px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),#B58CFF);border-radius:999px;transition:width .5s ease}
+
+/* picker */
+.q{font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin:6px 4px 12px}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.pick{position:relative;text-align:right;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:14px 14px 12px;
+  display:flex;flex-direction:column;gap:2px;min-width:0;transition:transform .15s,box-shadow .15s,border-color .15s}
+.pick:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--shadow)}
+.pick[aria-pressed="true"]{border-color:var(--rose);background:var(--surface2);box-shadow:0 6px 0 var(--rose)}
+.pick .num{font-family:var(--font-display);font-weight:800;font-size:.85rem;color:var(--lav-ink);background:var(--lav);border-radius:999px;width:fit-content;padding:0 10px}
+.pick .nm{font-weight:700;line-height:1.4;font-size:.98rem}
+.pick .wk{color:var(--muted);font-size:.82rem}
+.pick .ring{position:absolute;left:12px;top:12px;width:34px;height:34px}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--rose);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .5s}
+.pick.done .ring .fg{stroke:var(--mint-ink)}
+
+/* step header + mentor */
+.stephead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.stephead .badge{width:64px;height:64px;border-radius:22px;background:var(--rose);color:#fff;font-family:var(--font-display);font-weight:800;font-size:2rem;display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.stephead .info{flex:1;min-width:200px}
+.stephead h2{font-size:1.6rem}
+.pill{display:inline-block;border-radius:999px;padding:0 12px;font-size:.85rem;font-weight:700;background:var(--butter);color:var(--butter-ink)}
+.stephead .bar{max-width:360px}
+.mentor{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--lav);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line);display:grid;place-items:center;flex:none;color:var(--lav-ink)}
+.avatar svg{width:28px;height:28px}
+.bubble{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:6px 24px 24px 24px;padding:14px 18px;min-width:0}
+.bubble .who{font-family:var(--font-display);font-weight:700;color:var(--lav-ink);font-size:.95rem}
+.bubble p+p{margin-top:6px}
+.bubble .live{color:var(--rose-text);font-weight:700}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* checklists */
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:16px;background:var(--bg);border:2px solid transparent;transition:background .2s}
+.item:hover{border-color:var(--line)}
+.item label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1;min-width:0}
+.item input{position:absolute;opacity:0;width:1px;height:1px}
+.box{width:26px;height:26px;border-radius:9px;border:2.5px solid var(--rose);background:var(--surface);flex:none;margin-top:2px;display:grid;place-items:center;transition:background .15s,transform .15s}
+.box svg{width:16px;height:16px;color:#fff;opacity:0;transform:scale(.4);transition:.15s}
+.item input:checked+.box{background:var(--rose);transform:scale(1.06)}
+.item input:checked+.box svg{opacity:1;transform:scale(1)}
+.item input:focus-visible+.box{outline:3px solid var(--lav-ink);outline-offset:2px}
+.item.done{background:var(--mint)}
+.item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.txt{min-width:0;overflow-wrap:anywhere}
+.txt small{display:block;color:var(--muted);font-size:.85rem;line-height:1.6}
+.tag{display:inline-block;border-radius:8px;padding:0 8px;font-size:.75rem;font-weight:700;margin-inline-start:6px;vertical-align:middle;font-family:var(--font-body)}
+.tag.cf{background:var(--lav);color:var(--lav-ink)}
+.tag.lc{background:var(--butter);color:var(--butter-ink)}
+.tag.hr{background:var(--mint);color:var(--mint-ink)}
+.tag.me{background:var(--surface2);color:var(--rose-text)}
+.tag.lvl{background:var(--surface);border:1.5px solid var(--line);color:var(--muted)}
+.subhead{font-weight:700;margin:12px 0 2px;color:var(--muted);font-size:.92rem}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--btn);color:var(--btn-ink);border:0;border-radius:999px;padding:6px 18px;font-weight:700;text-decoration:none;display:inline-block;box-shadow:0 4px 0 var(--shadow);transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.soft{background:var(--lav);color:var(--lav-ink)}
+.btn.line{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.project{background:linear-gradient(135deg,var(--surface),var(--surface2))}
+.goal p{font-weight:600}
+
+/* tips */
+.tip{padding:12px 14px;border-radius:18px;background:var(--bg);border:2px dashed var(--line)}
+.tip+.tip{margin-top:10px}
+.tip p{margin-top:4px;font-size:.96rem}
+.tip .tag{margin:0}
+.t-study{background:var(--lav);color:var(--lav-ink)}
+.t-work{background:var(--mint);color:var(--mint-ink)}
+.t-interview{background:var(--butter);color:var(--butter-ink)}
+.t-mind{background:var(--surface2);color:var(--rose-text)}
+.note{font-size:.82rem;color:var(--muted);margin-top:10px}
+
+/* pomodoro */
+.pomo{text-align:center}
+.pomo .time{font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:1.1;color:var(--rose-text);font-variant-numeric:tabular-nums;direction:ltr}
+.pomo .mode{display:flex;justify-content:center;gap:6px;margin:8px 0 12px}
+.pomo .mode button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:0 14px;font-weight:700;font-size:.88rem}
+.pomo .mode button[aria-pressed="true"]{background:var(--lav);color:var(--lav-ink);border-color:var(--lav-ink)}
+.pomo .acts{display:flex;gap:8px;justify-content:center}
+.routine ol{margin:0;padding:0 20px 0 0;display:flex;flex-direction:column;gap:4px}
+.routine li{font-size:.95rem}
+.routine li::marker{color:var(--rose);font-weight:700}
+
+.stepnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;transform:translate(-50%,30px);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);
+  padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.heart{position:fixed;top:-30px;z-index:30;pointer-events:none;font-size:22px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.2}}
+.foot{text-align:center;color:var(--muted);margin-top:36px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.heart{display:none}}
+</style>
+
+</head>
+<body style="margin:0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 2.6 4.5 6.2 4.5c2.1 0 3.5 1.1 4.3 2.4.4.6.6.9 1.5.9s1.1-.3 1.5-.9c.8-1.3 2.2-2.4 4.3-2.4 3.6 0 5.3 3.8 3.8 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c.7 4.9 3.1 8 8 9-4.9 1-7.3 4.1-8 9-.7-4.9-3.1-8-8-9 4.9-1 7.3-4.1 8-9zM19.5 15c.3 2 1.3 3.2 3.2 3.7-1.9.5-2.9 1.7-3.2 3.7-.3-2-1.3-3.2-3.2-3.7 1.9-.5 2.9-1.7 3.2-3.7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c2 0 3 1.6 3 3.2 1.4-.8 3.2-.4 4 1s.2 3.2-1.2 4c1.4.8 2 2.6 1.2 4s-2.6 1.8-4 1c0 1.6-1 3.2-3 3.2s-3-1.6-3-3.2c-1.4.8-3.2.4-4-1s-.2-3.2 1.2-4c-1.4-.8-2-2.6-1.2-4s2.6-1.8 4-1C9 3.6 10 2 12 2zm0 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></symbol>
+</svg>
+
+<div class="app" dir="rtl" lang="ar">
+  <div class="top">
+    <div class="brand"><svg><use href="#i-flower"/></svg> join my small journey !! </div>
+    <div class="chips">
+      <span class="chip">أيام المذاكرة المتتالية <b id="streak">0</b></span>
+      <button class="btn soft" id="todayBtn" type="button">ذاكرت النهارده</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <svg class="deco d1"><use href="#i-heart"/></svg>
+    <svg class="deco d2"><use href="#i-spark"/></svg>
+    <svg class="deco d3"><use href="#i-flower"/></svg>
+    <h1>أهلاً يا <span>مي</span>! أنا المنتور بتاعك في رحلة الباك إند</h1>
+    <p>6 ستيبات من الصفر للمشروع اللي يتحط في الـ CV. اختاري إنتِ فين دلوقتي وأنا هطلعلك التاسكات والمسائل والنصايح المناسبة. خطوة خطوة، ومفيش حد بيخلص في يوم.</p>
+    <div class="overall">
+      <div class="row"><span>تقدمك في الرحلة كلها</span><span id="overallTxt">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="التقدم الكلي" aria-valuemin="0" aria-valuemax="100" id="overallBar"><i id="overallFill"></i></div>
+    </div>
+  </section>
+
+  <h2 class="q">إنتِ في أنهي ستيب دلوقتي يا مي؟</h2>
+  <div class="picker" id="picker"></div>
+
+  <div id="head"></div>
+
+  <div class="cols">
+    <div class="stack" id="main"></div>
+    <aside class="stack">
+      <div class="card pomo" id="pomo">
+        <h3><svg><use href="#i-heart"/></svg> مؤقت التركيز</h3>
+        <div class="time" id="pTime">25:00</div>
+        <div class="mode">
+          <button type="button" data-mode="25" aria-pressed="true">ذاكري 25</button>
+          <button type="button" data-mode="5" aria-pressed="false">راحة 5</button>
+        </div>
+        <div class="acts">
+          <button class="btn" type="button" id="pGo">ابدئي</button>
+          <button class="btn line" type="button" id="pReset">من الأول</button>
+        </div>
+      </div>
+      <div id="tips"></div>
+      <div class="card routine">
+        <h3><svg><use href="#i-spark"/></svg> روتين يوم مقترح (ساعتين)</h3>
+        <ol>
+          <li>15 دقيقة: راجعي اللي اتعلمتيه امبارح من غير ما تفتحي الفيديو.</li>
+          <li>60 دقيقة: تعلم جديد + تطبيق بإيدك.</li>
+          <li>30 دقيقة: مسألة أو اتنين Problem Solving.</li>
+          <li>15 دقيقة: ملخص قصير + commit على GitHub.</li>
+        </ol>
+        <p class="note">أسبوعياً: 5 أيام مذاكرة، يوم للمشروع، ويوم راحة كاملة. الراحة جزء من الخطة.</p>
+      </div>
+    </aside>
+  </div>
+  <div id="nav"></div>
+  <p class="foot">إنتِ بتبني حاجة كبيرة يا مي، وكل تاسك بتعلّميه بيقرّبك منها.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+const cf=(n,i,name)=>({src:'cf',name,url:`https://codeforces.com/problemset/problem/${n}/${i}`,lvl:'سهل'});
+const lc=(slug,name,lvl)=>({src:'lc',name,url:`https://leetcode.com/problems/${slug}/`,lvl:lvl||'سهل'});
+
+const STEPS=[
+{n:1,name:'C# و OOP و Git',weeks:'4–6 أسابيع',
+ hello:'الستيب ده هو الأساس اللي كل حاجة هتتبني عليه. متستعجليش على ASP.NET. اللي بتتعبي فيه في C# و OOP دلوقتي هيريّحك عشر أضعاف بعدين. إنتِ قدها 💗',
+ goal:'تبقي قادرة تكتبي برنامج Console متوسط بـ OOP و LINQ من غير ما تفتحي يوتيوب في كل سطر، وتستخدمي Git كل يوم.',
+ tasks:[
+  ['أساسيات C#','Variables, Data Types, Conditions, Loops, Methods. أسبوع كامل مع تمارين كتير.'],
+  ['Collections','Array, List<T>, Dictionary, HashSet, Queue, Stack، وإمتى تستخدمي كل واحد.'],
+  ['OOP كامل','Classes, Encapsulation, Inheritance, Polymorphism, Abstraction, Interfaces, Abstract classes.'],
+  ['Generics و LINQ','Where, Select, GroupBy, OrderBy, FirstOrDefault, Any, Sum. حلي 15 query على List.'],
+  ['Delegates و Events و Lambda','افهمي Func و Action و Predicate بمثال حقيقي.'],
+  ['Async / Await','الفرق بين Task و Thread، وليه async مهم في الـ Web.'],
+  ['Exception Handling و File IO','try/catch/finally، custom exceptions، قراءة وكتابة JSON.'],
+  ['Git و GitHub','init, add, commit, branch, merge, push, Pull Request، وحل merge conflict مرة بإيدك.'],
+ ],
+ problems:[
+  cf(4,'A','Watermelon'),cf(71,'A','Way Too Long Words'),cf(231,'A','Team'),cf(50,'A','Domino piling'),
+  cf(282,'A','Bit++'),cf(112,'A','Petya and Strings'),cf(263,'A','Beautiful Matrix'),cf(158,'A','Next Round'),
+  cf(266,'A','Stones on the Table'),cf(281,'A','Word Capitalization'),cf(339,'A','Helpful Maths'),cf(118,'A','String Task'),
+  lc('two-sum','Two Sum'),lc('valid-parentheses','Valid Parentheses'),lc('group-anagrams','Group Anagrams','متوسط')],
+ pnote:'حلي مسائل Codeforces بـ C#. الهدف مش السرعة، الهدف إنك تتعودي تقري المسألة وتفكري وتكتبي.',
+ pset:[['كل مسائل Codeforces سهلة (800)','https://codeforces.com/problemset?tags=implementation%2C800-800']],
+ project:['مشروع: Library Management (Console)','كتب وأعضاء واستعارة، بـ OOP و LINQ، وحفظ البيانات في ملف JSON. ارفعيه على GitHub مع README.'],
+ tips:[
+  ['study','مذاكرة','بعد كل فيديو اقفليه واكتبي نفس الكود من راسك. لو معرفتيش، معناها محتاجة تراجعي، مش إنك ضعيفة.'],
+  ['study','مذاكرة','اكتبي ملخص بكلامك لكل مفهوم: 3 أسطر + مثال. هتشكري نفسك وقت المقابلات.'],
+  ['work','شغل','اتعلمي الـ Debugger بدري (Breakpoints و Watch) بدل Console.WriteLine. ده أكتر حاجة بتوفر وقت في الشغل.'],
+  ['mind','نفسية','أول مسألة Codeforces ممكن تاخد ساعة، وده طبيعي جداً. الهدف التعود مش السرعة.'],
+  ['work','شغل','ابدئي GitHub من أول مشروع حتى لو بسيط. الـ commits المنتظمة بتبان في الـ profile.']]},
+
+{n:2,name:'SQL وقواعد البيانات',weeks:'2–3 أسابيع',
+ hello:'برافو إنك وصلتي هنا! الداتا بيز قلب أي باك إند. SQL بتتعلم بالتمرين مش بالقراية، فخلي إيدك دايماً على الكيبورد ✨',
+ goal:'تكتبي استعلامات بـ JOIN و GROUP BY و Subquery من غير تردد، وتصمّمي قاعدة بيانات من 6-8 جداول بعلاقات صح.',
+ tasks:[
+  ['تنصيب الأدوات','SQL Server + SSMS (أو Azure Data Studio) وتجربي Database تجريبية.'],
+  ['DDL','CREATE / ALTER / DROP، Data Types، Primary Key و Foreign Key و Constraints.'],
+  ['الأساسيات','SELECT, WHERE, ORDER BY, DISTINCT, TOP, LIKE, IN, BETWEEN.'],
+  ['JOINs','INNER, LEFT, RIGHT, FULL, SELF JOIN. ارسمي الجداول قبل ما تكتبي.'],
+  ['Aggregation','COUNT, SUM, AVG, GROUP BY, HAVING.'],
+  ['Subqueries و CTE','وإمتى تستخدمي كل واحدة بدل التانية.'],
+  ['Window Functions','ROW_NUMBER, RANK, DENSE_RANK مع PARTITION BY.'],
+  ['Indexes و Views و Stored Procedures و Transactions','وليه Index بيسرّع القراءة وبيبطّأ الكتابة.'],
+  ['Normalization','1NF و 2NF و 3NF، والعلاقات One-to-Many و Many-to-Many.'],
+ ],
+ problems:[
+  lc('combine-two-tables','Combine Two Tables'),lc('second-highest-salary','Second Highest Salary','متوسط'),
+  lc('duplicate-emails','Duplicate Emails'),lc('customers-who-never-order','Customers Who Never Order'),
+  lc('employees-earning-more-than-their-managers','Employees Earning More Than Their Managers'),
+  lc('big-countries','Big Countries'),lc('rising-temperature','Rising Temperature'),
+  lc('delete-duplicate-emails','Delete Duplicate Emails'),lc('department-highest-salary','Department Highest Salary','متوسط'),
+  lc('rank-scores','Rank Scores','متوسط'),
+  {src:'hr',name:'HackerRank SQL: Basic Select (10 مسائل)',url:'https://www.hackerrank.com/domains/sql',lvl:'سهل'},
+  {src:'hr',name:'HackerRank SQL: Joins + Aggregation (10 مسائل)',url:'https://www.hackerrank.com/domains/sql',lvl:'متوسط'}],
+ pnote:'اكتبي الحل بنفسك الأول، وبعدين قارني بحلول الناس وشوفي طرق تانية.',
+ pset:[['كل مسائل SQL على LeetCode','https://leetcode.com/problemset/database/']],
+ project:['مشروع: تصميم Database لمتجر إلكتروني','Users, Products, Categories, Orders, OrderItems, Reviews. ارسمي ERD واكتبي سكريبت إنشاء + 10 استعلامات تقارير.'],
+ tips:[
+  ['study','مذاكرة','قبل أي JOIN ارسمي الجداول على ورقة ووصلي بينهم بسهم. الرسم بيحل نص المشكلة.'],
+  ['work','شغل','في الشغل هتقري Queries أكتر ما بتكتبي. اتعودي تقري الـ Execution Plan وتفهمي ليه Index بيسرّع.'],
+  ['interview','مقابلات','سؤال متكرر: الفرق بين INNER و LEFT JOIN، وبين WHERE و HAVING، وإيه الـ Index. جهزي إجابة بمثال لكل واحد.'],
+  ['mind','نفسية','لو الـ Subquery لخبطتك عادي. حلي نفس المسألة بطريقتين (Subquery و JOIN) وقارني.']]},
+
+{n:3,name:'ASP.NET Core و EF Core',weeks:'7–10 أسابيع',
+ hello:'ده الستيب اللي هتحسي فيه إنك بقيتي Backend Developer بجد! أول API شغال هيفرحك جداً. خدي وقتك وجربي كل حاجة بنفسك 🎀',
+ goal:'تبني Web API كامل بـ CRUD و Validation و علاقات في EF Core و Swagger، وتفهمي إيه اللي بيحصل في الـ Request من أول ما يدخل لحد ما يرجع.',
+ tasks:[
+  ['هيكل المشروع و Program.cs','Middleware Pipeline وترتيبها، و appsettings.json و Options.'],
+  ['Dependency Injection','Transient و Scoped و Singleton، وإمتى تستخدمي كل واحد.'],
+  ['Controllers و Routing','GET/POST/PUT/PATCH/DELETE، Status Codes صح (200, 201, 204, 400, 404).'],
+  ['Model Binding و Validation','Data Annotations، و [ApiController] بيعمل إيه.'],
+  ['DTOs و Swagger','ليه مش بنرجّع الـ Entity مباشرة، وتوثيق الـ API.'],
+  ['EF Core Code First','DbContext, Migrations, Seeding.'],
+  ['العلاقات و Fluent API','One-to-Many و Many-to-Many و One-to-One.'],
+  ['استعلامات EF','Include / ThenInclude، AsNoTracking، مشكلة N+1 وإزاي تتجنبيها.'],
+  ['Pagination و Filtering و Sorting','على endpoint يرجّع قايمة كبيرة.'],
+  ['Global Exception Handling','Middleware بيرجّع ProblemDetails موحد.'],
+ ],
+ problems:[
+  cf(546,'A','Soldier and Bananas'),cf(677,'A','Vanya and Fence'),cf(734,'A','Anton and Danik'),cf(116,'A','Tram'),
+  cf(705,'A','Hulk'),cf(977,'A','Wrong Subtraction'),cf(41,'A','Translation'),cf(160,'A','Twins'),
+  lc('contains-duplicate','Contains Duplicate'),lc('valid-anagram','Valid Anagram'),lc('best-time-to-buy-and-sell-stock','Best Time to Buy and Sell Stock')],
+ pnote:'خليكي على معدل 3 مسائل في الأسبوع. الاستمرارية أهم من الكمية.',
+ pset:[['مسائل Codeforces بتاج math','https://codeforces.com/problemset?tags=math%2C800-800']],
+ project:['مشروع: Blog API','Users, Posts, Comments, Tags. CRUD كامل، علاقات، Pagination، Swagger، ومعالجة أخطاء موحدة. ده المشروع اللي هنكمل عليه في الستيبات الجاية.'],
+ tips:[
+  ['study','مذاكرة','افهمي الـ Dependency Injection برسمة: مين بيطلب مين ومين بيعمله instance. لو فهمتيها هتفهمي نص ASP.NET Core.'],
+  ['work','شغل','الـ API بيتقيّم بشكل الـ Status Codes والـ Error responses. اتعودي ترجّعي 201/400/404 صح من أول مشروع.'],
+  ['work','شغل','جرّبي كل endpoint في Swagger أو Postman قبل ما تقولي خلصت. أي كود ما اتجرّبش يعتبر مش مكتوب.'],
+  ['interview','مقابلات','هيسألوك عن N+1 و Tracking vs AsNoTracking و Eager vs Lazy loading. اعملي مثال لكل واحدة واكتبيه في الـ README.'],
+  ['mind','نفسية','الـ Migrations بتطلّع errors غريبة. خدي آخر سطر من الخطأ وابحثي عنه. ده نفس اللي المحترفين بيعملوه.']]},
+
+{n:4,name:'الأمان: Auth و JWT',weeks:'2–3 أسابيع',
+ hello:'الأمان هو اللي بيفرّق مشروع تجريبي عن كود تقدري تفتخري بيه. المفاهيم هنا مطلوبة في أي شغل، فاستمتعي بيها 🔐',
+ goal:'تعملي Register / Login / Refresh Token بـ JWT، وتحمي الـ endpoints بـ Roles و Policies، وتعرفي أهم ثغرات الـ Web.',
+ tasks:[
+  ['Authentication vs Authorization','وإيه الفرق بينهم بمثال من حياتك.'],
+  ['Password Hashing','ليه مبنخزّنش الباسورد عادي، وإزاي Identity بيهاش.'],
+  ['ASP.NET Core Identity','Users و Roles و UserManager و SignInManager.'],
+  ['JWT','Header.Payload.Signature، Claims، مدة الـ Access Token، و Refresh Token.'],
+  ['Roles و Policies','[Authorize(Roles="Admin")] وبعدين Policy-based و Resource-based.'],
+  ['CORS و HTTPS و Rate Limiting','وإعدادات كل واحد في Program.cs.'],
+  ['OWASP Top 10','اقريها مرة واحدة، و SQL Injection و XSS و CSRF بالتحديد.'],
+  ['إدارة الأسرار','User Secrets و Environment Variables. مفيش أسرار في GitHub.'],
+ ],
+ problems:[
+  lc('longest-substring-without-repeating-characters','Longest Substring Without Repeating Characters','متوسط'),
+  lc('merge-intervals','Merge Intervals','متوسط'),lc('top-k-frequent-elements','Top K Frequent Elements','متوسط'),
+  lc('product-of-array-except-self','Product of Array Except Self','متوسط'),
+  cf(122,'A','Lucky Division'),cf(344,'A','Magnets'),cf(405,'A','Gravity Flip'),cf(467,'A','George and Accommodation'),
+  cf(520,'A','Pangram'),cf(61,'A','Ultra-Fast Mathematician'),
+  {src:'me',name:'تمرين: اشرحي ليه Parameterized Queries بتمنع SQL Injection واكتبي مثال قبل وبعد',lvl:'تمرين'}],
+ pnote:'ابدئي تجربي الـ Medium بتاع LeetCode بعد ما تخلصي كام Easy. لو علّقتي أكتر من 40 دقيقة، شوفي الـ hint.',
+ pset:[['مسائل Codeforces بتاج strings','https://codeforces.com/problemset?tags=strings%2C800-800']],
+ project:['مشروع: أضيفي Auth للـ Blog API','Register / Login / Refresh Token، دورين Admin و Author، وبس صاحب البوست يعدّله. اكتبي 5 اختبارات يدوية للحالات الممنوعة (401 و 403).'],
+ tips:[
+  ['study','مذاكرة','افهمي Authentication و Authorization بمثال: بطاقة الدخول للبناية مقابل مفتاح كل أوضة.'],
+  ['work','شغل','عمرك ما تحطي Password أو JWT Secret في GitHub. استخدمي User Secrets أو Environment Variables من أول يوم.'],
+  ['interview','مقابلات','اتدربي تشرحي JWT بصوت عالي: مين بيوقّع، إيه اللي جواه، ليه Access Token قصير و Refresh Token أطول.'],
+  ['study','مذاكرة','اقري OWASP Top 10 مرة وحطي لنفسك checklist تراجعي بيها كل مشروع.']]},
+
+{n:5,name:'Architecture و Patterns',weeks:'4–6 أسابيع',
+ hello:'هنا بتنتقلي من «الكود شغال» لـ «الكود نضيف ومترتب». ده اللي بيميّز Junior لقطة 🌟 متخافيش من الأسماء الكبيرة، كلها أفكار بسيطة.',
+ goal:'تعيدي تنظيم الـ Blog API بـ Clean Architecture، وتبرري كل قرار: ليه الطبقة دي هنا؟ وليه Pattern ده؟',
+ tasks:[
+  ['SOLID','كل مبدأ بمثال كود قبل وبعد.'],
+  ['N-Layer ثم Clean Architecture','Domain, Application, Infrastructure, API وإزاي الـ dependencies بتتجه لجوه.'],
+  ['Repository و Unit of Work','واعرفي إمتى يبقوا over-engineering فوق EF Core.'],
+  ['AutoMapper أو Mapster','Mapping بين Entities و DTOs.'],
+  ['FluentValidation','بدل Data Annotations في الحالات المعقدة.'],
+  ['CQRS و MediatR','Commands و Queries و Handlers و Pipeline Behaviors.'],
+  ['Result Pattern و ProblemDetails','معالجة الأخطاء من غير exceptions للحاجات المتوقعة.'],
+  ['Logging بـ Serilog','Structured logging، و Health Checks، و API Versioning.'],
+ ],
+ problems:[
+  lc('min-stack','Min Stack','متوسط'),lc('implement-queue-using-stacks','Implement Queue using Stacks'),
+  lc('design-hashmap','Design HashMap'),lc('lru-cache','LRU Cache','متوسط'),
+  lc('maximum-depth-of-binary-tree','Maximum Depth of Binary Tree'),lc('invert-binary-tree','Invert Binary Tree'),
+  lc('binary-tree-level-order-traversal','Binary Tree Level Order Traversal','متوسط'),
+  cf(230,'A','Dragons'),cf(479,'A','Expression'),cf(791,'A','Bear and Big Brother'),cf(96,'A','Football'),
+  {src:'me',name:'تمرين: خدي كلاس فيه if/else كبير وحوليه لـ Strategy Pattern',lvl:'تمرين'}],
+ pnote:'مسائل الـ Design هنا بتدرّبك على التفكير في Interfaces و Encapsulation، وده بالظبط شغل الـ Architecture.',
+ pset:[['LeetCode: Design problems','https://leetcode.com/tag/design/']],
+ project:['مشروع: Refactor للـ Blog API','حوّليه لـ Clean Architecture بأربع طبقات + MediatR + FluentValidation + Serilog. اكتبي في الـ README رسمة بالطبقات وليه اخترتي كده.'],
+ tips:[
+  ['study','مذاكرة','متطبقيش كل Pattern على كل حاجة. اسألي: إيه المشكلة اللي بيحلها؟ لو مفيش مشكلة يبقى over-engineering.'],
+  ['work','شغل','قراءة كود الناس بتعلّم أكتر من كتابته. افتحي مشروع Clean Architecture على GitHub وتتبّعي طلب واحد من الـ Controller للداتا بيز.'],
+  ['interview','مقابلات','جهزي إجابة: إيه SOLID؟ إيه الفرق بين Repository و DbContext؟ ليه Clean Architecture؟'],
+  ['work','شغل','Code Review أحسن مدرس. اطلبي من حد في كوميونيتي يراجع الـ Pull Request بتاعك.']]},
+
+{n:6,name:'متقدمات + المشروع النهائي',weeks:'4+ أسابيع',
+ hello:'وصلتي للآخر يا مي! هنا بتجمعي كل حاجة في مشروع يتعرض في الـ CV. خدي نفس طويل، المشروع الكبير بيتبني Feature ورا Feature 🏆',
+ goal:'مشروع E-Commerce API كامل: Auth, Orders, Caching, Background Jobs, Tests, Docker, CI. ومعاه README و Swagger ورابط Live لو أمكن.',
+ tasks:[
+  ['Caching','IMemoryCache ثم Redis، وإمتى تعملي Invalidate.'],
+  ['Background Jobs','BackgroundService أو Hangfire (مثلاً: إيميل تأكيد الطلب).'],
+  ['Unit Testing','xUnit + Moq على الـ Handlers والـ Services.'],
+  ['Integration Testing','WebApplicationFactory وقاعدة بيانات للاختبار.'],
+  ['Docker','Dockerfile و docker-compose لتشغيل الـ API + SQL Server.'],
+  ['CI/CD','GitHub Actions: build + test عند كل push.'],
+  ['Deploy','انشري على أي استضافة بتدعم Docker أو .NET.'],
+  ['نظرة على Microservices','Message Queue زي RabbitMQ، و API Gateway، من غير ما تدخلي في العمق.'],
+  ['تجهيز الـ CV','LinkedIn و GitHub profile و README قوي لكل مشروع.'],
+ ],
+ problems:[
+  lc('climbing-stairs','Climbing Stairs'),lc('house-robber','House Robber','متوسط'),lc('coin-change','Coin Change','متوسط'),
+  lc('number-of-islands','Number of Islands','متوسط'),lc('course-schedule','Course Schedule','متوسط'),
+  lc('kth-largest-element-in-an-array','Kth Largest Element in an Array','متوسط'),
+  {src:'me',name:'تمرين: صمّمي URL Shortener على ورقة (الجداول، الـ API، الـ Cache)',lvl:'تمرين'},
+  {src:'me',name:'تمرين: جاوبي 20 سؤال Mock Interview على .NET بصوت عالي',lvl:'تمرين'}],
+ pnote:'هنا المسائل بتبقى للمقابلات. حلي واحدة كل يومين وراجعي الحلول القديمة.',
+ pset:[['LeetCode: Dynamic Programming','https://leetcode.com/tag/dynamic-programming/']],
+ project:['المشروع النهائي: E-Commerce API','منتجات، سلة، طلبات، دفع تجريبي، Auth، Caching، Tests، Docker، CI. قسّميه لـ 10 Features وخلصي واحدة كل كام يوم.'],
+ tips:[
+  ['work','شغل','مشروع عليه README كويس وصور Swagger ورابط Live بيتكلم عنك أكتر من 10 كورسات.'],
+  ['work','شغل','أغلب الشركات بتحب تشوف Docker و CI/CD حتى لو أساسيات: Dockerfile + GitHub Actions بيبني ويختبر.'],
+  ['interview','مقابلات','اتدربي تحكي عن مشروعك في 3 دقايق: المشكلة، القرارات التقنية، وأصعب Bug وحليتيه إزاي.'],
+  ['mind','نفسية','قدّمي قبل ما تحسي إنك 100% جاهزة. التقديم نفسه تعلّم، وأول مقابلات بتبقى تمرين.']]}
+];
+
+const CHEERS=['برافو يا مي! 💗','تاسك جديد خلص، كمّلي كده ✨','إنتِ بتعملي شغل جامد!','خطوة صغيرة بتفرق كتير 🌸','فخورة بيكي!','كده انتِ أقرب لهدفك 🎀','ممتاز! خدي نفس واكملي'];
+const KEY='mai-dotnet-v1';
+let S={step:1,done:{},days:[]};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S={step:o.step||1,done:o.done||{},days:o.days||[]};}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const $=id=>document.getElementById(id);
+const idsOf=st=>{const a=[];st.tasks.forEach((_,i)=>a.push(`s${st.n}t${i}`));st.problems.forEach((_,i)=>a.push(`s${st.n}p${i}`));a.push(`s${st.n}j`);return a;};
+const stats=st=>{const ids=idsOf(st);const d=ids.filter(i=>S.done[i]).length;return{d,t:ids.length,p:Math.round(d/ids.length*100)};};
+const ring=p=>{const c=2*Math.PI*14;return `<svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle class="bg" cx="17" cy="17" r="14"/><circle class="fg" cx="17" cy="17" r="14" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p/100)).toFixed(1)}"/></svg>`;};
+const cur=()=>STEPS[S.step-1];
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200);}
+function hearts(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cols=['#EC5B9A','#B58CFF','#FF9BC3','#8FE3BB','#FFD166'];
+  for(let i=0;i<26;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';
+    h.style.left=Math.random()*100+'vw';h.style.color=cols[i%cols.length];h.style.animationDelay=(Math.random()*.8)+'s';h.style.fontSize=(14+Math.random()*18)+'px';
+    document.body.appendChild(h);setTimeout(()=>h.remove(),3400);}}
+
+function liveMsg(p,st){
+  if(p===0)return `لسه مابدأناش، وده تمام. اختاري أول تاسك وخليه صغير. أنا معاكي.`;
+  if(p<40)return `بدأتي وده أصعب جزء! ${p}% خلصوا من «${st.name}». كمّلي بالراحة.`;
+  if(p<80)return `${p}% خلصوا، يعني عدّيتي نص الطريق تقريباً. استمري يا مي، إنتِ ماشية صح.`;
+  if(p<100)return `فاضل شوية صغيرين بس! ${p}% خلصوا. كمان شوية وتحتفلي.`;
+  return `خلّصتي الستيب بالكامل! أنا فخورة بيكي جداً يا مي. خدي استراحة بسيطة وبعدين كمّلي للستيب الجاي 🎉`;
+}
+
+function renderPicker(){
+  $('picker').innerHTML=STEPS.map(st=>{const s=stats(st);
+    return `<button type="button" class="pick${s.p===100?' done':''}" data-pick="${st.n}" aria-pressed="${st.n===S.step}">
+      ${ring(s.p)}<span class="num">ستيب ${st.n}</span><span class="nm">${st.name}</span><span class="wk">${st.weeks} · ${s.p}%</span></button>`;}).join('');
+}
+function renderOverall(){
+  let d=0,t=0;STEPS.forEach(st=>{const s=stats(st);d+=s.d;t+=s.t;});
+  const p=Math.round(d/t*100);$('overallTxt').textContent=`${p}% (${d} من ${t})`;$('overallFill').style.width=p+'%';$('overallBar').setAttribute('aria-valuenow',p);
+}
+function renderHead(){
+  const st=cur(),s=stats(st);
+  $('head').innerHTML=`
+  <div class="card stephead">
+    <div class="badge">${st.n}</div>
+    <div class="info"><h2>${st.name}</h2><span class="pill">المدة التقريبية: ${st.weeks}</span>
+      <div class="bar" role="progressbar" aria-label="تقدم الستيب" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.p}"><i style="width:${s.p}%"></i></div>
+      <div class="note">${s.d} من ${s.t} تاسك ومسألة اتعلّم عليهم</div></div>
+  </div>
+  <div class="mentor"><div class="avatar"><svg><use href="#i-spark"/></svg></div>
+    <div class="bubble"><div class="who">المنتور بتاعك</div><p>${st.hello}</p><p class="live">${liveMsg(s.p,st)}</p></div></div>`;
+}
+const chk=(id,inner,cls)=>`<li class="item${S.done[id]?' done':''}"><label><input type="checkbox" data-id="${id}"${S.done[id]?' checked':''}><span class="box"><svg><use href="#i-check"/></svg></span><span class="txt">${inner}</span></label></li>`;
+const SRC={cf:['Codeforces','cf'],lc:['LeetCode','lc'],hr:['HackerRank','hr'],me:['تمرين','me']};
+function renderBody(){
+  const st=cur();
+  $('main').innerHTML=`
+  <div class="card goal"><h3><svg><use href="#i-heart"/></svg> هدف الستيب</h3><p>${st.goal}</p></div>
+  <div class="card"><h3><svg><use href="#i-check"/></svg> التاسكات</h3>
+    <ul class="list">${st.tasks.map((t,i)=>chk(`s${st.n}t${i}`,`<b>${t[0]}</b><small>${t[1]}</small>`)).join('')}</ul></div>
+  <div class="card"><h3><svg><use href="#i-spark"/></svg> Problem Solving</h3>
+    <p class="note" style="margin:0 0 8px">${st.pnote}</p>
+    <ul class="list">${st.problems.map((p,i)=>{const [lab,c]=SRC[p.src];
+      const nm=p.url?`<a href="${p.url}" target="_blank" rel="noopener">${p.name}</a>`:p.name;
+      return chk(`s${st.n}p${i}`,`${nm}<span class="tag ${c}">${lab}</span><span class="tag lvl">${p.lvl}</span>`);}).join('')}</ul>
+    <div class="links">${st.pset.map(l=>`<a class="btn soft" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>
+  <div class="card project"><h3><svg><use href="#i-flower"/></svg> مشروع الستيب</h3>
+    <ul class="list">${chk(`s${st.n}j`,`<b>${st.project[0]}</b><small>${st.project[1]}</small>`)}</ul></div>`;
+  const lab={study:'t-study',work:'t-work',interview:'t-interview',mind:'t-mind'};
+  $('tips').innerHTML=`<div class="card"><h3><svg><use href="#i-heart"/></svg> نصايح عملية للستيب ده</h3>
+    ${st.tips.map(t=>`<div class="tip"><span class="tag ${lab[t[0]]}">${t[1]}</span><p>${t[2]}</p></div>`).join('')}
+    <p class="note">النصايح دي مجمّعة من اللي بيتكرر كتير على لسان مطوّرين شغالين في المجال، مش اقتباسات من أشخاص بأسمائهم.</p></div>`;
+  const nx=S.step<6;
+  $('nav').innerHTML=`<div class="stepnav">
+    <button type="button" class="btn line" data-go="-1"${S.step===1?' disabled':''}>الستيب اللي قبله</button>
+    <button type="button" class="btn" data-go="1"${nx?'':' disabled'}>الستيب اللي بعده</button></div>`;
+}
+function renderAll(){renderPicker();renderOverall();renderHead();renderBody();renderStreak();}
+
+function today(){return new Date().toLocaleDateString('sv');}
+function streak(){const set=new Set(S.days);let d=new Date();if(!set.has(d.toLocaleDateString('sv')))d.setDate(d.getDate()-1);let n=0;
+  while(set.has(d.toLocaleDateString('sv'))){n++;d.setDate(d.getDate()-1);}return n;}
+function renderStreak(){$('streak').textContent=streak();const b=$('todayBtn'),done=S.days.includes(today());b.textContent=done?'تمام النهارده ✓':'ذاكرت النهارده';b.disabled=done;}
+
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pick]');
+  if(p){S.step=+p.dataset.pick;save();renderAll();$('head').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const g=e.target.closest('[data-go]');
+  if(g){S.step=Math.min(6,Math.max(1,S.step+ +g.dataset.go));save();renderAll();$('head').scrollIntoView({behavior:'smooth',block:'start'});return;}
+});
+document.addEventListener('change',e=>{
+  const c=e.target.closest('input[data-id]');if(!c)return;
+  const st=cur(),before=stats(st).p;
+  if(c.checked)S.done[c.dataset.id]=true;else delete S.done[c.dataset.id];
+  c.closest('.item').classList.toggle('done',c.checked);
+  save();renderPicker();renderOverall();renderHead();
+  const after=stats(st).p;
+  if(after===100&&before<100){hearts();toast(`خلّصتي الستيب ${st.n}! مبروك يا مي 🎉`);}
+  else if(c.checked)toast(CHEERS[Math.floor(Math.random()*CHEERS.length)]);
+});
+$('todayBtn').addEventListener('click',()=>{if(!S.days.includes(today()))S.days.push(today());save();renderStreak();toast('يوم جديد في رحلتك! كمّلي كده 💗');});
+
+/* pomodoro */
+let mode=25,left=25*60,timer=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paintP(){$('pTime').textContent=fmt(left);$('pGo').textContent=timer?'وقف':'ابدئي';}
+$('pGo').addEventListener('click',()=>{
+  if(timer){clearInterval(timer);timer=null;paintP();return;}
+  timer=setInterval(()=>{left--;if(left<=0){clearInterval(timer);timer=null;left=0;paintP();
+    toast(mode===25?'خلّصتي 25 دقيقة تركيز! خدي راحة 5 دقايق 🌷':'الراحة خلصت، يلا نرجع بنشاط ✨');return;}paintP();},1000);paintP();});
+$('pReset').addEventListener('click',()=>{clearInterval(timer);timer=null;left=mode*60;paintP();});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  mode=+b.dataset.mode;clearInterval(timer);timer=null;left=mode*60;
+  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));paintP();}));
+
+renderAll();paintP();
+})();
+</script>
+
+</body>
+</html>
